@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>思い出し便｜あなたへの手紙</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f6f0e8;color:#473c35;font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.95}main{max-width:600px;margin:auto;padding:32px 18px 40px}header,footer{text-align:center;color:#795f50;font-size:13px;letter-spacing:.08em}h1{text-align:center;font-size:23px;font-weight:600;letter-spacing:.09em;margin:20px 0 24px}article{background:#fffdf9;border:1px solid #e3d7c8;border-radius:14px;padding:clamp(20px,5vw,36px);box-shadow:0 8px 30px #63452c0a}#letter{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:2}hr{border:0;border-top:1px solid #e3d7c8;margin:28px 0 20px}footer{line-height:1.8;letter-spacing:.03em}</style>
+</head>
+<body><main><header>思い出し便</header><h1>あなたへの手紙</h1><article><div id="letter"></div><hr><footer>誰かを思い出した日が、記念日になる。</footer></article></main>
+<script>
+const target=document.getElementById('letter');
+try {
+ const raw=location.hash.slice(1);
+ if(!raw || !/^[A-Za-z0-9_-]+$/.test(raw) || raw.length>16000) throw new Error('invalid');
+ const base64=raw.replace(/-/g,'+').replace(/_/g,'/');
+ const bytes=Uint8Array.from(atob(base64+'='.repeat((4-base64.length%4)%4)), c=>c.charCodeAt(0));
+ const message=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+ if(!message.trim()) throw new Error('empty');
+ target.textContent=message;
+} catch(e) {target.textContent='手紙の情報がありません。はがきのQRコードから開いてください。';}
+</script></body></html>
