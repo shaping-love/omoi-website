@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>思い出し便｜あなたへの手紙</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f6f0e8;color:#473c35;font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.95}main{max-width:600px;margin:auto;padding:32px 18px 40px}header,footer{text-align:center;color:#795f50;font-size:13px;letter-spacing:.08em}h1{text-align:center;font-size:23px;font-weight:600;letter-spacing:.09em;margin:20px 0 24px}article{background:#fffdf9;border:1px solid #e3d7c8;border-radius:14px;padding:clamp(20px,5vw,36px);box-shadow:0 8px 30px #63452c0a}#letter{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:2}hr{border:0;border-top:1px solid #e3d7c8;margin:28px 0 20px}footer{line-height:1.8;letter-spacing:.03em}</style>
+</head>
+<body><main><header>思い出し便</header><h1>あなたへの手紙</h1><article><div id="letter"></div><hr><footer>誰かを思い出した日が、記念日になる。</footer></article></main>
+<script>
+const target=document.getElementById('letter');
+(async()=>{
+ try {
+  const raw=location.hash.slice(1);
+  if(!/^[A-Za-z0-9_-]{22}$/.test(raw)) throw new Error('key');
+  function decode(s){return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));}
+  const key=await crypto.subtle.importKey('raw',decode(raw),{name:'AES-GCM'},false,['decrypt']);
+  const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode('B_J4r-rVVNRLBcvY')},key,decode('2NJSkmpsSO2d3BC2TInyvOm1l04TiXwmscVTIjDpGEBd9PSoQwYccG9DpSLrwYNbvnXXVelTZV0CyJegG00JC8SbKMDMmaXLYQFRxwK7kTypd0ZAVSuQ66i00CuVm77veBqE3qnsUTYI3AHiFU-BW5kWterkjfmAUnMDTJgBaXCP2XtUFV7A_cmxdiqToU5n4h_K1RUCGjfS7al1Cg7-sDc_FocTyk97tsWzs_oor06ItqPGVE9cHkBrlmIV3y25QbRmnB_niB9nSXjb_aYpb5N-KmeBAQVM3Re7X8kLL_XaBMnjXgnEGIjS6Bp_qShhAIY4l4vGqu8ZhWIMfg7GywM0gGxgbjiurr38oZbvZ7gqc8JAj6v2degKinA9p_D0MViDsmJb1Xb6PDcyEMZD13eXO6dFy4BLSKqlM9MmgVSXRZechiPRBOcO8aJy1_1Ql8pZtvF0BP9Iawh_m1SqICCS4VdO2FXyuqFwBVbgLgYrT_FxkT0KU2G_0U_0j_oYmfZr2404KmoYhHOVj5mF3EKD1c_QLv-e8xuc1cMpK5b5Err_jUG7_0o8Zuu179q4JWSgoVouW8OXi8HurKCwACRAIw5SFq9WDe_vZaSGYHPyozVxJbUt2yLBSYG4SwRNnViLK5YgK9fq11O7g2tMVcT9XUytcPkmP19WxO3gsnWozxRs_nVYdqI50PhVocOzj2dt306wrTZSUIMlJ9QxwSkkajfXvDe2IOPaHW4F-hoGtRJ7W7gOUQILuKEYOQv72SmM3PNlksGHTWA0yM4qEEMg4VzjMdsVSNw7cRt3HaRoc56TwDJtMkZ-AInZVoOkd0r9JZd5SpGX7ZKi_aLDKmWRI64NPShnsKL_KGg9iyLTiz0KsluTjZU-Hm2zSlLzKTaxvjc9yMJ0DiHtFTV-48b1GDEMwLGQ3BhJS_QhbQAufMsUHb6K7WYDdynBSbPyWR9Vv7kcjajJe3GtLemLsCp5Yy26DC0BCBFwGp5XpS6zRNf7qToZTubAt6WJlCH4jkacM40xYfFOAq1VSVpgmeBbdJLu_26_6LJYperS2y_a0gDkvWEeRwNABroqP2xw0aZM96tAjEwmDLdUdzWDoGSwIeuA6Pobt0qDTs5_xCp-uTaJKP94q9dVo10RTEgpuMdJzGq9LTIhcxm-XLdCHZzKuXJMfP8SCnaA3aByzxpIADVPUIcjleLhAhSW4qkq9L8PhbndBRNQoodpR5Zu2kiZ2ln5fK7csPkjRqKrisO4-CAnM-9oe9DZfBhsP3niu1s_VwFsDcm2SheQ2-mXEe0mSMMSvUc5WyDcahuxDfp3rNAyfd_7k24066cMFHNSG4PYsbUREgK6Mv1-gPhMj6hV0xdf5V4Y0J4LpfU1CCguOiCypK9LhUJQjzZGQHooPAWhgcua233pwC1ItRwY-CkRWEfkUnO9JSvjXgeWsw11c0ke0mtfYWD4kXTupTsNubg9zHTxh6haODgPvVQDWfAlsmAB_6CNbR_c1LkdFkQ6bYqJ2fJp-vM7qlfMA4KJZ0oBV51w_JVIDNRqqi3fbD2d--pZtulgu0sDviiDXqgFrXkfM1ThQeI4vtD80ofC5m8Rd9wAvgCqbYlECmdqXg'));
+  target.textContent=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+ } catch(e){target.textContent='手紙を開けませんでした。はがきのQRコードから開いてください。';}
+})();
+</script></body></html>
